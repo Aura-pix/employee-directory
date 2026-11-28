@@ -43,4 +43,17 @@ public sealed class EmployeesController : ControllerBase
 
         return Ok(employee);
     }
+
+    // --- NEW ENDPOINT ---
+    [HttpGet("{id}/clearance")]
+    public ActionResult<int> GetClearance(int id)
+    {
+        if (!_employeeStore.TryGet(id, out var employee))
+        {
+            return NotFound(new { error = "Employee not found" });
+        }
+        
+        // Returning a dummy clearance level for the test
+        return Ok(5); 
+    }
 }

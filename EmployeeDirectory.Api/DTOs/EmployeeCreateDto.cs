@@ -16,4 +16,8 @@ public sealed class EmployeeCreateDto
 
     [Required]
     public int? DepartmentId { get; set; }
+
+    // --- NEW FIELD ---
+    [Range(1, 10)]
+    public int SecurityClearanceLevel { get; set; } 
 }
