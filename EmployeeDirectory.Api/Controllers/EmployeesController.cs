@@ -50,7 +50,7 @@ public sealed class EmployeesController : ControllerBase
     {
         if (!_employeeStore.TryGet(id, out var employee))
         {
-            return NotFound(new { error = "Employee not found" });
+            return StatusCode(404, new { error = "Employee not found" });
         }
         
         // Returning a dummy clearance level for the test
